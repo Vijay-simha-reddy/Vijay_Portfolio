@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FiExternalLink, FiGithub } from 'react-icons/fi';
+import { FiExternalLink } from 'react-icons/fi';
 import NxtWatch from '../../Images/NxtWatch.png';
 import Ecommerce from '../../Images/Ecommerce.png';
 import PasswordImg from '../../Images/PasswordImg.png';

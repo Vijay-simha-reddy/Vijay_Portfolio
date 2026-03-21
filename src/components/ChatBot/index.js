@@ -118,7 +118,7 @@ const ChatBot = () => {
   const inputRef  = useRef(null);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
-  useEffect(() => { if (!isOpen && messages.length > 2) setHasUnread(true); }, [messages]);
+  useEffect(() => { if (!isOpen && messages.length > 2) setHasUnread(true); }, [messages, isOpen]);
 
   const openChat = () => {
     setIsOpen(true);
