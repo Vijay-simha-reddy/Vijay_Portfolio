@@ -1,236 +1,285 @@
-*{
-    padding: 0px;
-    margin: 0px;
-    box-sizing: border-box;
-}
-.home-page-container{
-    padding: 20px 8%;
-    background-color: #262626;
-    min-height:100px;
-    max-width:100vw;
+.home-page-container {
+  position: relative;
+  padding: 120px 8% 80px;
+  background-color: var(--bg);
+  min-height: 100vh;
+  max-width: 100vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
-.home-information-section{
-    display: flex;
-    align-items: center;
-    column-gap:24px
+/* Grid background */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
 }
+
+/* Orb glow */
+.hero-orb {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-information-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  column-gap: 60px;
+  width: 100%;
+}
+
+.introduction-section {
+  flex: 1;
+  max-width: 600px;
+}
+
+/* Available badge */
+.available-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 211, 165, 0.1);
+  border: 1px solid rgba(34, 211, 165, 0.3);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  letter-spacing: 0.3px;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.greeting-text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.first-heading-info {
+  font-family: var(--font-head);
+  color: var(--text);
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.third-heading-info {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: clamp(18px, 2.5vw, 26px);
+  line-height: 1.4;
+  margin-bottom: 20px;
+  min-height: 40px;
+}
+
+.highlight-domain {
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  color: var(--primary);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.summary-info {
+  font-size: clamp(15px, 1.5vw, 17px);
+  font-weight: 400;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+/* Tech pills */
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.tech-pill {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-light);
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 4px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+}
+
+/* CTA buttons */
+.hero-cta-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.download-link:hover {
+  background: var(--primary-dark);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.cta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.cta-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary-light);
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.btn-icon {
+  font-size: 15px;
+}
+
+/* Profile image */
+.image-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .profile-pic-section {
-    background-image: url("https://res.cloudinary.com/dx10xo1p6/image/upload/v1710133440/graph_ywgvg5.png");
-    background-size: cover;
-    background-position: center;
-    justify-self:flex-end ;
-    display: flex;
+  position: relative;
+}
+
+.profile-img-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-profile-img {
+  width: 340px;
+  height: auto;
+  border-radius: 24px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 40px rgba(99, 102, 241, 0.3));
+}
+
+.profile-ring {
+  position: absolute;
+  inset: -20px;
+  border-radius: 30px;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  z-index: 0;
+}
+
+/* Responsive */
+@media only screen and (max-width: 768px) {
+  .home-page-container {
+    padding: 100px 6% 60px;
+    align-items: flex-start;
+  }
+
+  .home-information-section {
+    flex-direction: column;
+    row-gap: 36px;
+  }
+
+  .device-version {
+    display: none;
+  }
+
+  .home-profile-img {
+    width: 220px;
+  }
+
+  .hero-orb {
+    width: 300px;
+    height: 300px;
+    right: -50px;
+    top: 5%;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .home-page-container {
+    padding: 90px 5% 50px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+  }
+
+  .download-link,
+  .cta-outline {
     justify-content: center;
-    align-items: center;
-    height:400px
-    
-}
-.home-profile-img{
-    max-width: 80%;
-    height: auto;
-    margin-left: 16px;
-}
-.introduction-section{
-    width:100%;
-}
-.third-heading-info{
-    color:#ffffff;
-    font-family: "roboto";
-    font-weight: 600;
-    font-size: 26px;
-    line-height: 1.5;
-}
-.first-heading-info{
-    color:#ffffff;
-    font-family: "roboto";
-    font-weight: 600;
-    font-size: 32px;
-    line-height: 1.5;
-}
-.summary-info{
-    font-size: 18px;
-    font-weight: 400;
-    font-family: "roboto";
-    color:#fdfdfd;
-    line-height: 1.5;
-    margin-top: 32px;
-}
-.highlight-domain{
-    color:#ef1111;
-    margin-left: 8px;
-}
-.download-block{
-    margin-top: 32px;
-}
-.download-link{
-    text-decoration: none;
-    font-size: 18x;
-    color:#ffffff;
-    font-weight: 500;
-    background-color: #ef1111;
-    border: none;
-    border-radius: 4px;
-    padding: 8px 12px;
-}
-.download-icon{
-    margin-left: 8px;
-}
-
-
-
-
-@media only screen and (max-width: 600px){
-    .home-page-container{
-        min-height:100%;
-    }
-    .home-information-section{
-        display: flex;
-        flex-direction: column;
-    }
-    .third-heading-info{
-        font-size: 16px;
-    }
-    .first-heading-info{
-        font-size:18px;
-    }
-    .summary-info{
-        font-size: 14px;
-    }
-    .device-version{
-        display: none;
-    }
-    .download-link{
-        font-size: 14px;
-    }
-    .summary-info{
-        margin-top: 0px;
-    }
-    
-}
-
-@media screen and (min-width: 769px){
-    .mobile-image-section{
-        display: none;
-    }
-}
-
-@media screen and (min-width: 769px) and (max-width: 1120px){
-   
-    .image-section{
-        width:50%;
-        overflow-x: hidden;
-    }
-
-    .introduction-section{
-        width:50%;
-    }
-}
-@media screen and (min-width: 769px) and (max-width: 1017px){
-    .third-heading-info{
-        font-size: 22px;
-    }
-    .first-heading-info{
-        font-size:24px;
-    }
-    .summary-info{
-        font-size: 16px;
-    }
-}
-
-@media only screen and (min-width: 600px) and (max-width: 768px){
-    .home-page-container{
-        min-height:100%;
-    }
-    .home-information-section{
-        display: flex;
-        flex-direction: column;
-    }
-    .third-heading-info{
-        font-size: 18px;
-    }
-    .first-heading-info{
-        font-size:20px;
-    }
-    .summary-info{
-        font-size: 15px;
-    }
-    .device-version{
-        display: none;
-    }
-   
-    .device-version{
-        display: none;
-    }
-    .summary-info{
-    margin-top:0px;
-    }
-}
-
-
-@media screen and (min-width: 300px) and (max-width: 400px){
-    .profile-pic-section {
-        background-image: url("https://res.cloudinary.com/dx10xo1p6/image/upload/v1710133440/graph_ywgvg5.png");
-        background-size:100% auto;
-    background-position: center; 
-    background-repeat: no-repeat;
-
-    }
-    .home-profile-img{
-       max-width: 55%;
-       height:auto
-    }
-}
-@media screen and (min-width: 400px) and (max-width: 499px){
-    .profile-pic-section {
-        background-image: url("https://res.cloudinary.com/dx10xo1p6/image/upload/v1710133440/graph_ywgvg5.png");
-        background-size:100% auto;
-    background-position: center; 
-    background-repeat: no-repeat;
-
-    }
-    .home-profile-img{
-       max-width: 56%;
-       height:auto
-    }
-}
-@media only screen and (min-width: 500px) and (max-width: 699px){
-    .profile-pic-section {
-        background-image: url("https://res.cloudinary.com/dx10xo1p6/image/upload/v1710133440/graph_ywgvg5.png");
-        background-size:80% auto;
-    background-position: center; 
-    background-repeat: no-repeat;
-
-    }
-    .home-profile-img{
-       max-width: 50%;
-       height:auto
-    }
-}
-@media only screen and (min-width: 700px) and (max-width: 768px){
-    .profile-pic-section {
-        background-image: url("https://res.cloudinary.com/dx10xo1p6/image/upload/v1710133440/graph_ywgvg5.png");
-        background-size:74% auto;
-    background-position: center; 
-    background-repeat: no-repeat;
-
-    }
-    .home-profile-img{
-       max-width: 46%;
-       height:auto
-    }
-}
-@media screen and (min-width: 769px) and (max-width: 1120px){
-    .profile-pic-section {
-        background-image: url("https://res.cloudinary.com/dx10xo1p6/image/upload/v1710133440/graph_ywgvg5.png");
-        background-size:90% auto;
-    background-position: center; 
-    background-repeat: no-repeat;
-
-    }
-    .home-profile-img{
-       max-width: 58%;
-       height:auto
-    }
-
+    text-align: center;
+  }
 }
