@@ -1,9 +1,35 @@
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import emailjs from '@emailjs/browser';
-import { FiSend, FiX, FiMessageSquare } from 'react-icons/fi';
+import { FiSend, FiX } from 'react-icons/fi';
 import { MdSmartToy } from 'react-icons/md';
 import './index.css';
+
+const playNotification = () => {
+  try {
+    const AudioCtx = window.AudioContext || window['webkitAudioContext'];
+    const ctx = new AudioCtx();
+
+    // Three-note ascending chime: C5 → E5 → G5
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc  = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t    = ctx.currentTime + i * 0.13;
+
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.22, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.6);
+    });
+  } catch {}
+};
 
 const GROQ_API_KEY     = process.env.REACT_APP_GROQ_API_KEY;
 const GROQ_MODEL       = 'llama-3.3-70b-versatile';
@@ -112,6 +138,7 @@ const ChatBot = () => {
   const [input, setInput]         = useState('');
   const [loading, setLoading]     = useState(false);
   const [hasUnread, setHasUnread] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   const history   = useRef([]);
   const bottomRef = useRef(null);
@@ -119,15 +146,22 @@ const ChatBot = () => {
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
   useEffect(() => { if (!isOpen && messages.length > 2) setHasUnread(true); }, [messages, isOpen]);
+  useEffect(() => {
+    const t = setTimeout(() => setShowPopup(true), 2000);
+    return () => clearTimeout(t);
+  }, []);
 
   const openChat = () => {
     setIsOpen(true);
     setHasUnread(false);
+    setShowPopup(false);
     setTimeout(() => inputRef.current?.focus(), 100);
   };
 
-  const addMsg = (role, text) =>
+  const addMsg = (role, text) => {
+    if (role === 'bot') playNotification();
     setMessages(prev => [...prev, { id: Date.now() + Math.random(), role, text }]);
+  };
 
   const callGroq = async (userMsg) => {
     history.current.push({ role: 'user', content: userMsg });
@@ -197,12 +231,20 @@ Sent via Vee — Portfolio AI Chatbot`;
 
   return (
     <>
-      {/* FAB */}
+      {/* FAB + Popup */}
       {!isOpen && (
-        <button className="chatbot-fab" onClick={openChat} aria-label="Open chat">
-          <FiMessageSquare />
-          {hasUnread && <span className="chatbot-unread-dot" />}
-        </button>
+        <div className="chatbot-fab-wrap">
+          {showPopup && (
+            <div className="chatbot-popup" onClick={openChat}>
+              <button className="chatbot-popup-close" onClick={e => { e.stopPropagation(); setShowPopup(false); }} aria-label="Dismiss"><FiX /></button>
+              <p className="chatbot-popup-text">Hi! How can I help you?</p>
+            </div>
+          )}
+          <button className="chatbot-fab" onClick={openChat} aria-label="Open chat">
+            <MdSmartToy />
+            {hasUnread && <span className="chatbot-unread-dot" />}
+          </button>
+        </div>
       )}
 
       {/* Window */}
