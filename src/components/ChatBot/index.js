@@ -324,7 +324,7 @@ Sent via Vee — Portfolio AI Chatbot`;
           </button>
         </form>
 
-        <p className="chatbot-footer-note">Powered by Llama 3.3 · Groq</p>
+        {/* <p className="chatbot-footer-note">Powered by Llama 3.3 · Groq</p> */}
       </div>
     </>
   );
