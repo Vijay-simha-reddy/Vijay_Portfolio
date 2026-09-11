@@ -190,6 +190,12 @@
 .bubble-bot  { background: var(--surface-2); color: var(--text); border-bottom-left-radius: 4px; }
 .bubble-user { background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
 
+.chatbot-paragraph, .chatbot-list-item { margin: 0; }
+.chatbot-paragraph + .chatbot-paragraph,
+.chatbot-paragraph + .chatbot-list-item { margin-top: 8px; }
+.chatbot-list-item { padding-left: 2px; }
+.chatbot-list-item + .chatbot-list-item { margin-top: 4px; }
+
 /* Typing dots */
 .chatbot-typing-dots { display: flex; gap: 4px; align-items: center; padding: 2px 0; }
 .chatbot-typing-dots span {

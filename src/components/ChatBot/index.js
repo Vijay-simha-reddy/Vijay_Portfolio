@@ -32,7 +32,7 @@ const playNotification = () => {
 };
 
 const GROQ_API_KEY     = process.env.REACT_APP_GROQ_API_KEY;
-const GROQ_MODEL       = 'llama-3.3-70b-versatile';
+const GROQ_MODEL       = 'openai/gpt-oss-120b';
 const GROQ_URL         = 'https://api.groq.com/openai/v1/chat/completions';
 const EMAILJS_SERVICE  = 'service_tl9nda9';
 const EMAILJS_TEMPLATE = 'template_hgac9zs';
@@ -118,6 +118,30 @@ const PREPROMPTS = [
   { id: 2, label: 'Projects',    msg: 'Tell me about his projects.' },
   { id: 3, label: 'Hire',        msg: 'I want to hire Vijay for a project.' },
 ];
+
+// Renders basic markdown from the model (bold + numbered/bulleted lists) as JSX
+const renderInline = (line, keyPrefix) =>
+  line.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={`${keyPrefix}-${i}`}>{part.slice(2, -2)}</strong>
+      : <span key={`${keyPrefix}-${i}`}>{part}</span>
+  );
+
+const formatBotText = (text) => {
+  // Break inline "1. " / "- " list markers onto their own line, then split into blocks
+  const normalized = text
+    .replace(/(\d+\.\s)/g, (_, marker, offset) => (offset === 0 ? marker : `\n${marker}`))
+    .replace(/\s+(-\s)/g, '\n$1');
+
+  return normalized.split('\n').map(l => l.trim()).filter(Boolean).map((line, idx) => {
+    const isListItem = /^(\d+\.\s|-\s)/.test(line);
+    return (
+      <p key={idx} className={isListItem ? 'chatbot-list-item' : 'chatbot-paragraph'}>
+        {renderInline(line, idx)}
+      </p>
+    );
+  });
+};
 
 const extractLead = (text) => {
   const m = text.match(/\[LEAD\]([\s\S]*?)\[\/LEAD\]/);
@@ -291,7 +315,7 @@ Sent via Vee — Portfolio AI Chatbot`;
               <div key={msg.id} className={`chatbot-msg-row ${msg.role === 'user' ? 'row-user' : 'row-bot'}`}>
                 {msg.role === 'bot' && <div className="chatbot-bot-icon"><MdSmartToy /></div>}
                 <div className={`chatbot-bubble ${msg.role === 'user' ? 'bubble-user' : 'bubble-bot'}`}>
-                  {msg.text}
+                  {msg.role === 'bot' ? formatBotText(msg.text) : msg.text}
                 </div>
               </div>
             );
