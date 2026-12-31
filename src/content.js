@@ -5,7 +5,7 @@ import passwordManager from './assets/password-manager.webp';
 
 // The agent id is public: Nexora only answers on domains the agent allows.
 export const AGENT = {
-  id: 'agt_eZEkBIE_r7W7WJ05wCNUh6Se',
+  id: 'agt_aDQXZgH9X5kB0ZHqkesuHPJo',
   script: 'https://nexora-server-3xl5.onrender.com/widget.js',
 };
 
